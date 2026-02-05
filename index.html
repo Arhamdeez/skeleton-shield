@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skeleton Shield — Look Away Detector</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='.9em' font-size='24'>🦴</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🦴 Look at the screen — or the skeleton plays</h1>
+    <p class="subtitle">When you look away, the skeleton bangs the shield.</p>
+
+    <div class="camera-section">
+      <video id="webcam" autoplay playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div class="status" id="status">Starting camera…</div>
+    </div>
+
+    <div class="camera-help hidden" id="cameraHelp">
+      <p><strong>Camera blocked?</strong> Try this:</p>
+      <ul>
+        <li><strong>Chrome:</strong> Click the 🔒 or 🎥 icon in the address bar → Site settings → Camera → Allow. Then refresh the page.</li>
+        <li><strong>Safari:</strong> Safari → Settings → Websites → Camera → set this site to “Allow”. Or use <strong>http://localhost:8000</strong> (Safari allows camera on localhost).</li>
+        <li><strong>Firefox:</strong> Click the 🛡️ icon in the address bar → Clear cookies and site data, or set Permissions → Use the Camera → Allow. Refresh.</li>
+      </ul>
+      <p class="camera-help-tip">Use <strong>http://localhost:8000</strong> (not 127.0.0.1) and allow camera when the browser asks.</p>
+      <button type="button" class="retry-camera" id="retryCamera">Try again</button>
+    </div>
+
+    <div class="video-overlay" id="videoSection">
+      <video id="skeletonVideo" loop playsinline>
+        <source src="skeleton-shield.mp4" type="video/mp4">
+        Your browser doesn't support the video tag.
+      </video>
+      <div class="video-overlay-hint">Look back at the screen to stop</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
